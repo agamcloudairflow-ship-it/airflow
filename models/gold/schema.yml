@@ -17,3 +17,5 @@ models:
               field: property_id
       - name: ds
         tests: [not_null]
+
+
