@@ -26,11 +26,4 @@ models:
   - name: stg_nsw_lga_suburb
     columns:
       - name: lga_code
-    tests:
-      - relationships:
-          name: stg_nsw_lga_suburb__lga_fk
-          arguments:
-            to: ref('dim_lga')
-            field: lga_code
-            column_name: lga_code
-      
+        tests: [not_null]

@@ -11,28 +11,23 @@ seed-paths: ["seeds"]
 snapshot-paths: ["snapshots"]
 test-paths: ["tests"]
 
-
-
 clean-targets: ["target", "dbt_packages", "logs"]
 
 models:
   at3_dbe:
-    +materialized: view
-
+    +materialized: table
+    bronze:
+      +schema: bronze
+      +materialized: view
     silver:
       +schema: silver
+      +materialized: table
     gold:
       +schema: gold
+      +materialized: table
     datamart:
       +schema: datamart
-
+      +materialized: view
 
 on-run-start:
-  - "{{ at3_dbe.ensure_schemas_exist([
-        'dbt_asingh',
-        'dbt_asingh_silver',
-        'dbt_asingh_gold',
-        'dbt_asingh_datamart'
-      ]) }}"
-
-    
+  - "{{ at3_dbe.ensure_schemas_exist(['dbt_asingh','dbt_asingh_silver','dbt_asingh_gold','dbt_asingh_datamart']) }}"
