@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_airbnb_raw
+    columns:
+      - name: listing_id
+        tests: [not_null, unique]
+      - name: host_id
+        tests: [not_null]
+
+  - name: stg_census_g01
+    columns:
+      - name: lga_code
+        tests: [not_null]
+
+  - name: stg_census_g02
+    columns:
+      - name: lga_code
+        tests: [not_null]
+
+  - name: stg_nsw_lga_code
+    columns:
+      - name: lga_code
+        tests: [not_null, unique]
+
+  - name: stg_nsw_lga_suburb
+    columns:
+      - name: lga_code
+    tests:
+      - relationships:
+          name: stg_nsw_lga_suburb__lga_fk
+          arguments:
+            to: ref('dim_lga')
+            field: lga_code
+            column_name: lga_code
+      

@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: silver_hosts
+    columns:
+      - name: host_id
+        tests: [not_null, unique]
+
+  - name: silver_properties
+    columns:
+      - name: property_id
+        tests: [not_null, unique]
+      - name: host_id
+        tests:
+          - relationships:
+              to: ref('silver_hosts')
+              field: host_id
+
+  - name: silver_calendar_daily
+    columns:
+      - name: property_id
+        tests:
+          - relationships:
+              to: ref('silver_properties')
+              field: property_id
+      - name: ds
+        tests: [not_null]

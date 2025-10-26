@@ -1,0 +1,10 @@
+version: 2
+models:
+  - name: dm_avg_price_by_lga
+    columns:
+      - name: lga_code
+        tests: [not_null]
+  - name: dm_occupancy_rate_by_suburb
+    columns:
+      - name: suburb
+        tests: [not_null]

@@ -1,0 +1,19 @@
+version: 2
+models:
+  - name: dim_property
+    columns:
+      - name: property_id
+        tests: [not_null, unique]
+  - name: dim_date
+    columns:
+      - name: date_day
+        tests: [not_null, unique]
+  - name: fact_property_daily
+    columns:
+      - name: property_id
+        tests:
+          - relationships:
+              to: ref('dim_property')
+              field: property_id
+      - name: ds
+        tests: [not_null]
